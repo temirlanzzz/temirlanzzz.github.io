@@ -1,0 +1,63 @@
+/* Page layout around the NERV-UI components. The components bring their own styles. */
+:root { color-scheme: dark; --o: #ff9900; --c: #00ffff; --g: #00ff00; --r: #ff0000; --dim: #a86a10; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; color: var(--o); }
+body { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: 17px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.bg { position: fixed !important; inset: 0; z-index: 0; pointer-events: none; }
+.crt { position: fixed !important; inset: 0; z-index: 50; pointer-events: none; }
+.shell { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 18px 16px 40px; display: grid; gap: 14px; }
+.muted { color: var(--dim); }
+
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid var(--o); padding-bottom: 10px; }
+.top .id { display: flex; align-items: center; gap: 14px; }
+.top h1 { margin: 0; font: 700 clamp(26px, 5vw, 46px)/1 "Oswald", Impact, sans-serif; letter-spacing: .04em; }
+.top p { margin: 4px 0 0; font: 500 12px "Fira Code", monospace; letter-spacing: .12em; }
+.kanji { font: 900 clamp(30px, 6vw, 54px)/1 "Noto Serif JP", serif; color: var(--r); writing-mode: vertical-rl; }
+.top .meta { display: flex; gap: 18px; align-items: center; font: 500 12px "Fira Code", monospace; letter-spacing: .1em; }
+.back { border: 1px solid var(--o); padding: 6px 10px; text-decoration: none; }
+.back:hover, .back:focus-visible { background: var(--o); color: #000; }
+.tabs { overflow-x: auto; }
+
+.grid { display: grid; gap: 14px; align-items: start; }
+@media (min-width: 960px) { .grid.two { grid-template-columns: 5fr 7fr; } }
+.stack { display: grid; gap: 14px; min-width: 0; }
+.row { display: flex; gap: 10px; align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+.row.center { justify-content: center; }
+.btn-link { text-decoration: none; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; padding-top: 6px; }
+
+.feed { position: absolute; inset: 0; display: block; overflow: hidden; background: #0a0a0a; }
+.feed img, .feed video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; filter: saturate(.55) contrast(1.1); }
+.feed video { opacity: 0; transition: opacity .3s; }
+.feed:hover video, .feed:focus-visible video { opacity: 1; }
+.feed:hover img, .feed:hover video { filter: none; }
+.feed::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(0,0,0,.65)); pointer-events: none; }
+
+.lesson { margin: 0 0 14px; font-size: 17px; color: #ffcc80; }
+.lesson b { color: var(--o); font-family: "Oswald", sans-serif; letter-spacing: .06em; }
+.picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.picker button { font: 500 12px "Fira Code", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--o); background: transparent; border: 1px solid #5a3a08; padding: 5px 9px; cursor: pointer; }
+.picker button:hover { border-color: var(--o); }
+.picker button.on { background: var(--o); color: #000; border-color: var(--o); }
+:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+
+.entry { padding: 22px 24px; }
+.entry h3 { margin: 0; font: 700 26px/1.1 "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--c); }
+.entry p { margin: 6px 0 12px; font: 500 13px "Fira Code", monospace; }
+.entry ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: #e8fbff; }
+.paper { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid #3a2606; text-decoration: none; }
+.paper:last-child { border-bottom: 0; }
+.paper span:first-child { font: 500 12px "Fira Code", monospace; letter-spacing: .08em; }
+.paper:hover span:last-child { color: #fff; }
+
+.contact { display: grid; justify-items: center; gap: 36px; padding: 0 0 40px; }
+.contact > :first-child { width: 100%; }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid #3a2606; padding-top: 12px; font: 500 12px "Fira Code", monospace; letter-spacing: .08em; color: var(--dim); }
+
+.splash { position: fixed; inset: 0; z-index: 100; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; text-align: inherit; color: inherit; }
+.splash { display: grid; place-items: center; }
+.splash > * { width: min(100vw, 133vh); }
+/* keep tab labels whole on phones: the bar scrolls sideways instead of squeezing */
+.tabs > * { min-width: 620px; }

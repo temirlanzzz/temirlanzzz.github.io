@@ -86,3 +86,11 @@ for (const file of originalFiles) {
   assert.deepEqual(fs.readFileSync(path.join(root, file)), original, `Original asset unchanged: ${file}`);
 }
 console.log('PASS: All original files preserved; nested app asset paths resolve and source commit is recorded.');
+// The command-center version is built from nerv-src into nerv/ with relative paths.
+const nerv = fs.readFileSync(path.join(root, 'nerv/index.html'), 'utf8');
+const nervRefs = [...nerv.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map(m => m[1]);
+assert.ok(nervRefs.some(a => a.endsWith('.js')), 'nerv has a relative JS entry');
+for (const ref of nervRefs) assert.ok(fs.existsSync(path.join(root, 'nerv', ref)), `nerv/${ref}`);
+assert.match(html, /<a class="nerv-link" href="nerv\/"/);
+assert.ok(fs.readFileSync(path.join(root, '.assetsignore'), 'utf8').includes('nerv-src'), 'nerv-src stays out of the deploy');
+console.log('PASS: command-center version at nerv/ resolves its assets and is linked from the main page.');
