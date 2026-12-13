@@ -5,6 +5,7 @@
 node_modules
 tests
 tools
+nerv-src
 test-results
 playwright-report
 package.json

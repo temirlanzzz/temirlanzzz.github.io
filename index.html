@@ -331,6 +331,10 @@ footer .wrap{padding-top:18px;padding-bottom:18px;margin-bottom:28px}
 .reel-load.on{opacity:1}
 @media (max-width:640px){#fwd-box,#log-box{padding-top:88px}}
 .reel-load pre{margin:0;font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:11px;line-height:1.66}
+/* link to the command-center version at /nerv/ */
+.nerv-link{display:inline-flex;align-items:center;height:28px;padding:0 9px;border:1px solid #ff9900;background:#000;color:#ff9900;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.nerv-link:hover{background:#ff9900;color:#000}
+@media (max-width:560px){.nerv-more{display:none}.nerv-link{padding:0 6px}}
 </style>
 </head>
 <body>
@@ -348,6 +352,7 @@ footer .wrap{padding-top:18px;padding-bottom:18px;margin-bottom:28px}
     </ul>
     <div class="nav-r">
       <span class="mono clock muted" id="clock">--:--</span>
+      <a class="nerv-link" href="nerv/" title="The same portfolio in a command-center interface">NERV<span class="nerv-more">&nbsp;mode</span></a>
       <button class="theme" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
     </div>
   </div>
